@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free practical calculators for freelancers and independent creators. Estimate your hourly rate, project profit, and client payment fees.">
+<title>Creator Ledger — Free Freelance Business Calculators</title>
+<style>
+:root{--ink:#182230;--muted:#5b6878;--line:#e3e8ef;--bg:#f5f7fb;--brand:#3157d5;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:#101b35;color:#fff;padding:42px 20px} .wrap{max-width:1000px;margin:auto}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:0 0 12px}header p{max-width:680px;color:#d9e2ff;margin:0}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}nav a{color:#d9e2ff}
+main{padding:28px 20px 60px}.intro{margin:0 auto 24px;max-width:1000px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px #15294b0a}
+h2{font-size:1.3rem;margin:0 0 6px}.desc{color:var(--muted);font-size:.94rem;margin:0 0 18px}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 5px}
+input{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
+button{margin-top:16px;background:var(--brand);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:700;font:inherit;cursor:pointer}
+.result{margin-top:15px;padding:13px;border-radius:10px;background:#eef2ff;min-height:48px;font-weight:700}
+.small{font-size:.84rem;color:var(--muted)}section.info{max-width:1000px;margin:22px auto 0;background:white;border:1px solid var(--line);padding:22px;border-radius:16px}
+footer{padding:25px 20px;text-align:center;color:var(--muted);font-size:.9rem}
+a{color:var(--brand)}.links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Creator Ledger</h1>
+<p>Simple, free calculators to help freelancers and independent creators price their work, understand project profit, and plan for late client payments.</p>
+<nav><a href="#calculators">Calculators</a><a href="#how">How to use</a><a href="#about">About</a><a href="#privacy">Privacy</a></nav>
+</div></header>
+<main>
+<p class="intro">All calculations happen in your browser. No account is needed and your numbers are not sent to a server. Results are estimates for planning, not financial or tax advice.</p>
+<div class="wrap grid" id="calculators">
+<article class="card">
+<h2>Freelance Hourly Rate Calculator</h2>
+<p class="desc">Estimate the hourly rate you need to cover your target pay, business expenses, taxes, and non-billable time.</p>
+<label for="pay">Desired annual take-home income ($)</label><input id="pay" type="number" min="0" value="48000">
+<label for="expenses">Annual business expenses ($)</label><input id="expenses" type="number" min="0" value="6000">
+<label for="tax">Estimated tax reserve (%)</label><input id="tax" type="number" min="0" max="99" value="20">
+<label for="hours">Billable hours per week</label><input id="hours" type="number" min="1" max="80" value="25">
+<label for="weeks">Working weeks per year</label><input id="weeks" type="number" min="1" max="52" value="46">
+<button onclick="rateCalc()">Calculate hourly rate</button><div class="result" id="rateResult" aria-live="polite">Your estimated rate will appear here.</div>
+<p class="small">Formula: (income + expenses) ÷ (1 − tax reserve) ÷ annual billable hours.</p>
+</article>
+<article class="card">
+<h2>Project Profit Calculator</h2>
+<p class="desc">Check how much a fixed-price project may leave after direct costs and the value of your working time.</p>
+<label for="price">Client project price ($)</label><input id="price" type="number" min="0" value="1200">
+<label for="cost">Project expenses ($)</label><input id="cost" type="number" min="0" value="150">
+<label for="time">Hours spent on the project</label><input id="time" type="number" min="0" value="18">
+<label for="worth">Your target hourly value ($)</label><input id="worth" type="number" min="0" value="50">
+<button onclick="profitCalc()">Calculate project profit</button><div class="result" id="profitResult" aria-live="polite">Your estimated profit will appear here.</div>
+<p class="small">This is a planning estimate before income taxes and general overhead.</p>
+</article>
+<article class="card">
+<h2>Late Payment Fee Calculator</h2>
+<p class="desc">Estimate simple late charges on an overdue invoice. Only use a rate permitted by your contract and local law.</p>
+<label for="invoice">Overdue invoice amount ($)</label><input id="invoice" type="number" min="0" value="800">
+<label for="apr">Annual simple interest rate (%)</label><input id="apr" type="number" min="0" max="100" value="8">
+<label for="days">Days overdue</label><input id="days" type="number" min="0" value="30">
+<button onclick="lateCalc()">Calculate late fee</button><div class="result" id="lateResult" aria-live="polite">Your estimated late fee will appear here.</div>
+<p class="small">Uses simple interest: invoice amount × annual rate × days ÷ 365.</p>
+</article>
+</div>
+<section class="info" id="how"><h2>How to use these calculators</h2>
+<p>Enter your own figures, select the relevant calculation, and use the result as a starting point for a business decision. Revisit your estimates when your workload, costs, or pricing changes. Keep records of actual project hours and expenses so future estimates become more accurate.</p></section>
+<section class="info" id="about"><h2>About Creator Ledger</h2>
+<p>Creator Ledger is an independent collection of lightweight planning tools for freelancers and independent creators. Our goal is to make common pricing and project calculations easier to understand. The tools are free and work locally in your browser.</p>
+<p><strong>Contact:</strong> Replace this line with a real contact email before publishing.</p></section>
+<section class="info" id="privacy"><h2>Privacy</h2>
+<p>These calculators perform their calculations in your browser. This starter version does not include analytics, advertising scripts, cookies, accounts, or a server-side form. If you later add third-party services, update this notice to explain what data they collect and how it is used.</p></section>
+</main>
+<footer><div class="links"><a href="#about">About</a><a href="#privacy">Privacy</a><a href="#calculators">Calculators</a></div>
+<p>© <span id="year"></span> Creator Ledger. Estimates only; not financial, legal, or tax advice.</p></footer>
+<script>
+const num=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
+function rateCalc(){let pay=num('pay'),exp=num('expenses'),tax=Math.min(99,num('tax'))/100,h=num('hours'),w=num('weeks');let out=document.getElementById('rateResult');if(!h||!w){out.textContent='Enter billable hours and working weeks greater than zero.';return;}let annual=(pay+exp)/(1-tax),rate=annual/(h*w);out.textContent='Suggested minimum: '+money(rate)+' per billable hour (about '+money(rate*1.25)+' with a 25% buffer).';}
+function profitCalc(){let p=num('price'),c=num('cost'),t=num('time'),v=num('worth');let profit=p-c-(t*v);let margin=p?profit/p*100:0;document.getElementById('profitResult').textContent='Estimated economic profit: '+money(profit)+' · Margin: '+margin.toFixed(1)+'%';}
+function lateCalc(){let p=num('invoice'),r=Math.min(100,num('apr'))/100,d=num('days');let fee=p*r*d/365;document.getElementById('lateResult').textContent='Estimated simple late fee: '+money(fee)+' · Total: '+money(p+fee);}
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
